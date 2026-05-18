@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generated Birthday Wish</title>
+</head>
+<body style="background:#181818; color:#fff; font-family:Montserrat,Arial,sans-serif; margin:0; padding:0; min-height:100vh;">
+    <div style="position:fixed; inset:0; z-index:-1; background:linear-gradient(135deg, #181818 60%, #ff4081 100%); overflow:hidden;">
+        <canvas id='confetti-canvas' width='100vw' height='100vh' style='position:absolute;top:0;left:0;width:100vw;height:100vh;pointer-events:none;'></canvas>
+    </div>
+    <div style="max-width:800px; margin:40px auto; background:#232323; border-radius:18px; box-shadow:0 4px 24px rgba(0,0,0,0.7); padding:32px 24px; text-align:center; position:relative; z-index:1;">
+        <h1 style="color:#ff4081; font-size:2.5rem; font-weight:bold; margin-bottom:18px;">Happy Birthday, Dear Brother!</h1>
+        <img src="img/1.jpeg" alt="Birthday Celebration" style="width:90%; max-width:400px; border-radius:14px; box-shadow:0 2px 12px rgba(0,0,0,0.5); margin-bottom:24px;">
+        <p style="font-size:1.2rem; color:#e0e0e0; margin-bottom:18px; line-height:1.7;">
+            On this special day, I want to remind you how much you mean to me. You are not just my brother, but my lifelong friend, my partner in crime, and my greatest supporter. From our childhood adventures to our grown-up dreams, you have always been by my side, making every moment brighter and every challenge easier.
+        </p>
+        <img src="img/WhatsApp Image 2026-05-17 at 12.43.41 PM.jpeg" alt="Memories Together" style="width:90%; max-width:400px; border-radius:14px; box-shadow:0 2px 12px rgba(0,0,0,0.5); margin-bottom:24px;">
+        <p style="font-size:1.2rem; color:#e0e0e0; margin-bottom:18px; line-height:1.7;">
+            Your kindness, humor, and wisdom inspire everyone around you. I am grateful for every laugh we've shared, every lesson we've learned, and every memory we've created. May your birthday be filled with joy, laughter, and all the things you love most.
+        </p>
+        <img src="img/WhatsApp Image 2026-05-17 at 12.57.17 PM (1).jpeg" alt="Birthday Fun" style="width:90%; max-width:400px; border-radius:14px; box-shadow:0 2px 12px rgba(0,0,0,0.5); margin-bottom:24px;">
+        <p style="font-size:1.2rem; color:#e0e0e0; margin-bottom:18px; line-height:1.7;">
+            Wishing you a year ahead filled with new adventures, endless opportunities, and all the happiness your heart can hold. Happy Birthday, brother! You deserve the very best today and always.
+        </p>
+        <div style="font-size:2rem; color:#ff4081; font-weight:bold; margin-top:24px;"><a href="index.html">🎉🎂 Cheers to you! 🎂🎉</a></div>
+        </div>
+        <script>
+        // Simple confetti animation
+        const canvas = document.getElementById('confetti-canvas');
+        if (canvas) {
+            const ctx = canvas.getContext('2d');
+            function resizeCanvas() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+            resizeCanvas();
+            window.addEventListener('resize', resizeCanvas);
+            const W = () => canvas.width;
+            const H = () => canvas.height;
+            const confettiColors = ['#ff4081', '#fff', '#ffd700', '#40cfff', '#a0ff40'];
+            const confetti = Array.from({length: 60}, () => ({
+                x: Math.random() * W(),
+                y: Math.random() * H(),
+                r: 6 + Math.random() * 8,
+                d: 2 + Math.random() * 2,
+                color: confettiColors[Math.floor(Math.random() * confettiColors.length)],
+                tilt: Math.random() * 10 - 5,
+                tiltAngle: 0,
+                tiltAngleIncremental: (Math.random() * 0.07) + 0.05
+            }));
+            function drawConfetti() {
+                ctx.clearRect(0, 0, W(), H());
+                confetti.forEach(c => {
+                    ctx.save();
+                    ctx.beginPath();
+                    ctx.ellipse(c.x, c.y, c.r, c.r/2, c.tilt, 0, 2 * Math.PI);
+                    ctx.fillStyle = c.color;
+                    ctx.globalAlpha = 0.85;
+                    ctx.fill();
+                    ctx.restore();
+                });
+                updateConfetti();
+                requestAnimationFrame(drawConfetti);
+            }
+            function updateConfetti() {
+                confetti.forEach(c => {
+                    c.y += c.d;
+                    c.x += Math.sin(c.tiltAngle) * 2;
+                    c.tiltAngle += c.tiltAngleIncremental;
+                    if (c.y > H()) {
+                        c.y = -10;
+                        c.x = Math.random() * W();
+                    }
+                });
+            }
+            drawConfetti();
+        }
+        </script>
+</body>
+</html>
